@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>PackMate — Smart Packing List</title>
+    <meta name="description" content="Never forget anything again. Smart packing lists for every trip.">
+    <meta name="theme-color" content="#064e3b">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23064e3b' width='100' height='100' rx='20'/><text x='50' y='68' text-anchor='middle' fill='%2334d399' font-size='50'>🧳</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <h1 class="logo">Pack<span class="accent">Mate</span></h1>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn" id="templates-btn" title="Templates">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </button>
+            <button class="icon-btn" id="lang-btn" title="Language">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Language Modal -->
+    <div class="modal-overlay" id="lang-modal">
+        <div class="modal">
+            <h2 data-i18n="selectLanguage">Select Language</h2>
+            <div class="lang-grid">
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="zh">中文</button>
+                <button class="lang-btn" data-lang="es">Español</button>
+                <button class="lang-btn" data-lang="ja">日本語</button>
+                <button class="lang-btn" data-lang="de">Deutsch</button>
+                <button class="lang-btn" data-lang="fr">Français</button>
+            </div>
+            <button class="btn-secondary modal-close" data-i18n="cancel">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Templates Modal -->
+    <div class="modal-overlay" id="templates-modal">
+        <div class="modal">
+            <h2 data-i18n="tripTemplates">Trip Templates</h2>
+            <div class="template-list" id="template-list"></div>
+            <button class="btn-secondary modal-close" data-i18n="cancel">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div class="modal-overlay" id="add-modal">
+        <div class="modal">
+            <h2 data-i18n="addItem">Add Item</h2>
+            <form id="add-form">
+                <div class="form-group">
+                    <input type="text" id="item-name" required placeholder="Item name" data-i18n-placeholder="itemName">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="category">Category</label>
+                    <select id="item-category">
+                        <option value="clothing" data-i18n="clothing">Clothing</option>
+                        <option value="toiletries" data-i18n="toiletries">Toiletries</option>
+                        <option value="electronics" data-i18n="electronics">Electronics</option>
+                        <option value="documents" data-i18n="documents">Documents</option>
+                        <option value="medication" data-i18n="medication">Medication</option>
+                        <option value="entertainment" data-i18n="entertainment">Entertainment</option>
+                        <option value="food" data-i18n="food">Food & Snacks</option>
+                        <option value="other" data-i18n="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="quantity">Quantity</label>
+                        <input type="number" id="item-qty" min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="priority">Priority</label>
+                        <select id="item-priority">
+                            <option value="normal" data-i18n="normal">Normal</option>
+                            <option value="essential" data-i18n="essential">Essential</option>
+                            <option value="optional" data-i18n="optional">Optional</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary modal-close" data-i18n="cancel">Cancel</button>
+                    <button type="submit" class="btn-primary" data-i18n="add">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <main class="main">
+        <!-- Trip Header -->
+        <section class="trip-header">
+            <div class="trip-info">
+                <input type="text" id="trip-name" class="trip-name" placeholder="Trip name" value="">
+                <div class="trip-meta">
+                    <span id="progress-text">0/0 packed</span>
+                    <span class="sep">·</span>
+                    <span id="item-count">0 items</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </section>
+
+        <!-- Filter -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all" data-i18n="all">All</button>
+            <button class="filter-btn" data-filter="unpacked" data-i18n="unpacked">Unpacked</button>
+            <button class="filter-btn" data-filter="clothing" data-i18n="clothing">Clothing</button>
+            <button class="filter-btn" data-filter="toiletries" data-i18n="toiletries">Toiletries</button>
+            <button class="filter-btn" data-filter="electronics" data-i18n="electronics">Electronics</button>
+            <button class="filter-btn" data-filter="documents" data-i18n="documents">Documents</button>
+        </div>
+
+        <!-- Item List -->
+        <section class="item-list" id="item-list">
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">🧳</div>
+                <p data-i18n="emptyState">No items yet. Tap + to add items or use a template!</p>
+            </div>
+        </section>
+
+        <!-- Clear packed -->
+        <div class="clear-section hidden" id="clear-section">
+            <button class="btn-clear" id="clear-packed-btn" data-i18n="clearPacked">Clear Packed Items</button>
+        </div>
+    </main>
+
+    <!-- FAB -->
+    <button class="fab" id="add-btn" title="Add Item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

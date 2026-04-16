@@ -1,0 +1,20 @@
+{
+    "name": "PackMate",
+    "short_name": "PackMate",
+    "description": "Smart packing lists for every trip. Never forget anything again.",
+    "start_url": "/packmate/",
+    "display": "standalone",
+    "background_color": "#064e3b",
+    "theme_color": "#064e3b",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23064e3b' width='100' height='100' rx='20'/><text x='50' y='68' text-anchor='middle' fill='%2334d399' font-size='50'>🧳</text></svg>",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ],
+    "categories": ["travel", "productivity"],
+    "lang": "en"
+}
